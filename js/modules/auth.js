@@ -11,7 +11,7 @@ export function renderAuth(el, mode = 'login') {
   el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => renderAuth(el, b.dataset.m));
   onSubmit(el.querySelector('form'), async v => {
     const r = reg ? await auth.register(v.email, v.password, v.username) : rec ? await auth.resetPassword(v.email) : upd ? await auth.updatePassword(v.password) : await auth.login(v.email, v.password);
-    if (r.error) return toast(r.error);
+    if (r.error) return toast(/rate limit/i.test(r.error) ? 'Límite de correos alcanzado. Inténtalo más tarde.' : r.error);
     if (reg && !r.data.session) toast('Revisa tu correo para confirmar la cuenta.');
     if (rec) toast('Si la cuenta existe, recibirás un enlace.');
     if (upd) location.reload();

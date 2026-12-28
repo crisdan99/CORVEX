@@ -1,9 +1,9 @@
 # CORVEX · Global Business Simulator (fase 1)
 
 ## Estado
-**Implementado (requiere Supabase):** registro, login, recuperación y cierre de sesión; inicio; transferencias; libro de doble partida; directorio, ficha y fundación de empresas; primer empleo; reloj del servidor; aviso de saldo en tiempo real.
+**Implementado (requiere Supabase):** registro, login, recuperación y cierre de sesión; inicio; transferencias; libro de doble partida; directorio, ficha y fundación de empresas; primer empleo; reloj del servidor; aviso de saldo en tiempo real; propuestas y votaciones de junta sobre cargos y estatutos.
 
-**Pendiente:** mapa, bolsa, inversiones, adquisiciones y conglomerados, construcción y producción, gobierno y votaciones (hoy solo se guarda el nombre del modelo de estatutos; no hay estatutos personalizados), paneles y permisos por cargo (solo presidente/CEO/CFO leen la cuenta empresarial), resto de cargos, perfil editable, avatar, país, ciudad, rango y patrimonio, logotipos de empresa, noticias, notificaciones, mensajes, clasificaciones, experiencia y niveles, deudas, impuestos, nóminas, cambio de moneda, leyes, procesos programados y registro de auditoría aparte del libro contable.
+**Pendiente:** mapa, bolsa, inversiones, adquisiciones y conglomerados, construcción y producción, voto de accionistas, elecciones, destitución del presidente, reuniones, estatutos personalizados y permisos propios para cada cargo, paneles y permisos por cargo (solo presidente/CEO/CFO leen la cuenta empresarial), resto de cargos, perfil editable, avatar, país, ciudad, rango y patrimonio, logotipos de empresa, noticias, notificaciones, mensajes, clasificaciones, experiencia y niveles, deudas, impuestos, nóminas, cambio de moneda, leyes, procesos programados y registro de auditoría aparte del libro contable.
 
 La única moneda operativa es CVX (ficticia). La incorporación a empresas es directa, sin aprobación.
 
@@ -31,3 +31,6 @@ La lógica crítica son funciones PostgreSQL incluidas en la migración: no hay 
 
 ## Antes de abrirlo al público
 Activa confirmación de correo, CAPTCHA y límites de registro: cada cuenta nueva recibe capital, así que las cuentas múltiples son un riesgo económico real.
+
+## Actualización: gobierno
+Ejecuta `supabase/migrations/002_gobierno.sql` una vez en SQL Editor. Incluye cargos, propuestas y votaciones de junta (un voto por miembro, plazo de 3 días). Pendiente: voto de accionistas (también en empresas públicas), elecciones, destitución del presidente, reuniones, estatutos personalizados y permisos propios de cada cargo nuevo.

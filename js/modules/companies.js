@@ -20,7 +20,7 @@ export async function companies(el) {
 export async function company(el, user, id) {
   const { data: x, error } = await api.getCompany(id); if (error) throw new Error(error);
   el.innerHTML = `<h1>${esc(x.name)}</h1><div class="panel">${esc(x.activity)}<br>${esc(x.cities.name)}, ${esc(x.cities.countries.name)}<br>Capital fundacional: ${money(x.capital)}<br>Estatutos: ${esc(x.statute)}</div>
-  <div class="panel"><h2>Equipo</h2>${x.memberships.map(m => `${esc(m.profiles.username)}: ${esc(m.position_code)}`).join('<br>') || 'Sin integrantes.'}</div>
+  <p><a href="#gobierno/${x.id}">Gobierno y votaciones</a></p><div class="panel"><h2>Equipo</h2>${x.memberships.map(m => `${esc(m.profiles.username)}: ${esc(m.position_code)}`).join('<br>') || 'Sin integrantes.'}</div>
   <div class="panel"><form><label>Primer empleo<select name="position">${opts([['empleado', 'Empleado'], ['supervisor', 'Supervisor']])}</select></label><button class="btn">Incorporarme</button></form></div>`;
   onSubmit(el.querySelector('form'), async v => { const r = await api.joinCompany(x.id, v.position); if (r.error) return toast(r.error); toast('Te incorporaste'); await company(el, user, id); });
 }
